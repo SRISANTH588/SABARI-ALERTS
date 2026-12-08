@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sabarimala Ticket Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-content">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Sabarimala_temple.jpg/320px-Sabarimala_temple.jpg" alt="Sabarimala" class="logo"/>
+      <div>
+        <h1>🛕 Sabarimala Ticket Tracker</h1>
+        <p>Real-time darshan ticket availability & alerts</p>
+      </div>
+    </div>
+    <button id="notifyBtn" onclick="subscribeNotifications()">🔔 Enable Notifications</button>
+  </header>
+
+  <!-- Stats Bar -->
+  <section class="stats-bar">
+    <div class="stat-card">
+      <span class="stat-number" id="totalAvailable">--</span>
+      <span class="stat-label">Tickets Available</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number" id="totalDates">--</span>
+      <span class="stat-label">Dates Open</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number" id="lastUpdated">--</span>
+      <span class="stat-label">Last Updated</span>
+    </div>
+  </section>
+
+  <!-- Filter Bar -->
+  <section class="filter-bar">
+    <input type="date" id="filterDate" onchange="filterTickets()" />
+    <select id="filterStatus" onchange="filterTickets()">
+      <option value="all">All Status</option>
+      <option value="available">Available</option>
+      <option value="limited">Limited</option>
+      <option value="sold_out">Sold Out</option>
+    </select>
+    <button onclick="refreshTickets()">🔄 Refresh</button>
+  </section>
+
+  <!-- Tickets Grid -->
+  <section class="section">
+    <h2>📅 Available Dates</h2>
+    <div id="ticketsGrid" class="tickets-grid">
+      <div class="loading">Loading tickets...</div>
+    </div>
+  </section>
+
+  <!-- Recent Releases -->
+  <section class="section">
+    <h2>🆕 Recent Ticket Releases</h2>
+    <div id="recentReleases" class="recent-list">
+      <div class="loading">Loading recent releases...</div>
+    </div>
+  </section>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
